@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Welcome · Aurora Bank{% endblock %}
+
+{% block extra_head %}
+<style>
+  .hero {
+    padding: 80px 0;
+  }
+  .hero-card {
+    background: linear-gradient(135deg, rgba(108,99,255,.15), rgba(255,255,255,.7));
+    border: 1px solid rgba(108,99,255,.25);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.12);
+    overflow: hidden;
+  }
+  .hero-title { font-weight: 900; letter-spacing: .2px; }
+  .hero-sub { color: #5c5f6a; }
+  .hero-cta .btn { padding: 12px 28px; font-weight: 700; }
+  .feature-icon { font-size: 28px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <div class="p-5 hero-card">
+          <h1 class="display-4 hero-title">Welcome.</h1>
+          <p class="lead hero-sub">Fast. Secure. Intelligent banking at your fingertips.</p>
+          <div class="hero-cta mt-4">
+            <a href="/login" class="btn btn-primary me-2">Login</a>
+            <a href="/login" class="btn btn-outline-light">Explore Dashboard</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card shadow-lg">
+          <div class="card-body">
+            <div class="row text-center g-3">
+              <div class="col-4"><div class="feature-icon">💳</div><div>Cards</div></div>
+              <div class="col-4"><div class="feature-icon">📈</div><div>Transactions</div></div>
+              <div class="col-4"><div class="feature-icon">🤖</div><div>Chatbot</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

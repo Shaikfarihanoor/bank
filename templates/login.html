@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Login · Aurora Bank{% endblock %}
+
+{% block extra_head %}
+<style>
+  .login-wrapper { min-height: 70vh; display: grid; place-items: center; }
+  .login-card { background: #ffffff; color: #2b2d42; border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.12); padding: 30px; }
+  .login-card .btn-primary { padding: 12px; font-weight: 700; }
+  .brand-top { text-align: center; margin-bottom: 10px; color: #6c63ff; font-weight: 800; }
+  .alert { border-radius: 10px; }
+  .muted-link { color: #6c63ff; text-decoration: none; }
+  .muted-link:hover { color: #5851d8; }
+  .form-label { font-weight: 700; }
+  .form-control { padding: 12px; }
+  .card-outline { border: 1px solid rgba(108,99,255,.15); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container login-wrapper">
+  <div class="col-sm-10 col-md-6 col-lg-4">
+    <div class="login-card card-outline">
+      <div class="brand-top">🏦 Aurora Bank</div>
+      <h3 class="text-center mb-3">Login to your account</h3>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+      </form>
+      <div class="text-center mt-3">
+        <a class="muted-link" href="#">Forgot Password?</a>
+      </div>
+    </div>
+  </div>
+  </div>
+{% endblock %}

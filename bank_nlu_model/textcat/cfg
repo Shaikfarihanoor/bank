@@ -1,0 +1,17 @@
+{
+  "labels":[
+    "block_card",
+    "transaction_inquiry",
+    "loan_inquiry",
+    "transfer_money",
+    "thanks",
+    "greet",
+    "out_of_scope",
+    "card_inquiry",
+    "check_balance",
+    "branch_locator",
+    "goodbye"
+  ],
+  "threshold":0.0,
+  "positive_label":null
+}

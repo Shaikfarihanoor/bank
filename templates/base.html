@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Aurora Bank{% endblock %}</title>
+    <!-- Bootswatch theme (higher contrast) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/minty/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Layout + readability overrides */
+        body {
+            background: #f8f9fa;
+            font-family: "Inter", Arial, sans-serif;
+            color: #212529; /* high contrast text */
+        }
+        .navbar { background-color: var(--bs-primary); }
+        .navbar-brand, .nav-link { color: #ffffff !important; font-weight: 700; letter-spacing: .2px; }
+        .card { border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+        .page-header { margin-top: 30px; margin-bottom: 30px; color: var(--bs-primary); font-weight: 800; }
+        a { color: var(--bs-primary); }
+        a:hover { color: #0b5ed7; }
+        .content-wrap { min-height: calc(100vh - 56px); padding-bottom: 24px; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="/dashboard">🏦 Aurora Bank</a>
+            <div class="ms-auto">
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container content-wrap">
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>
